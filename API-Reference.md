@@ -12,8 +12,8 @@
 --------------
 ## all_of / any_of<span id="all_of-any_of"></span>
 
-*#include [<sec21/all_of.h>](include/sec21/all_of.h)* <br/>
-*#include [<sec21/any_of.h>](include/sec21/any_of.h)*
+*#include [<sec21/all_of.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/all_of.h)* <br/>
+*#include [<sec21/any_of.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/any_of.h)*
 
 Zero overhead syntax helper which also works with lambdas.
 
@@ -47,7 +47,7 @@ static_assert(all_of{10, 50, 99} < 100);
 --------------
 ## scope_guard<span id="scope_guard"></span>
 
-*#include [<sec21/scope_guard.h>](include/sec21/scope_guard.h)*
+*#include [<sec21/scope_guard.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/scope_guard.h)*
 
 General-purpose scope guard intended to call its exit function when a scope is exited. 
 
@@ -56,7 +56,7 @@ This will possible be replaced with https://en.cppreference.com/w/cpp/experiment
 --------------
 ## to_array<span id="to_array"></span>
 
-*#include [<sec21/to_array.h>](include/sec21/to_array.h)*
+*#include [<sec21/to_array.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/to_array.h)*
 
 Transforms any given std::tuple<Ts...> into a std::array. 
 
@@ -74,7 +74,7 @@ auto result = to_array(input, [](auto v) {
 --------------
 ## arity<span id="arity"></span>
 
-*#include [<sec21/arity.h>](include/sec21/arity.h)*
+*#include [<sec21/arity.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/arity.h)*
 
 Count the number of arguments of any given callable, including generic lambdas and generic function objects.
 
@@ -98,7 +98,7 @@ static_assert(arity(l3) == 3);
 --------------
 ## transform<span id="transform"></span>
 
-*#include [<sec21/transform.h>](include/sec21/transform.h)*
+*#include [<sec21/transform.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform.h)*
 
 Transforms any given std::tuple<Ts...>.
 
@@ -113,7 +113,7 @@ auto result = transform(input, [](auto v) { return v * 2; });
 --------------
 ## transform_if<span id="transform_if"></span>
 
-*#include [<sec21/transform_if.h>](include/sec21/transform_if.h)*
+*#include [<sec21/transform_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform_if.h)*
 
 Transforms any element in a range, defined by [first, last), into a destination range if the predicate is satisfied. 
 
@@ -135,7 +135,7 @@ transform_if(
 --------------
 ## strong_type<span id="strong_type"></span>
 
-*#include [<sec21/strong_type.h>](include/sec21/strong_type.h)*
+*#include [<sec21/strong_type.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/strong_type.h)*
 
 The static typing of the programming language C ++ allows you to design types that exactly meet the specified requirements. Due to the [policy-based design](https://en.wikipedia.org/wiki/Modern_C%2B%2B_Design#Policy-based_design) of 'strong_type' it is very easy to design new types. For example, a counter-like type should be designed which can only be incremented. Trying to decrement an object of this type will result in a compiler error. 
 ```c++
@@ -209,7 +209,7 @@ REQUIRE(obj == "A1");
 --------------
 ## validate<span id="validate"></span>
 
-*#include [<sec21/validate.h>](include/sec21/validate.h)*
+*#include [<sec21/validate.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/validate.h)*
 
 ### Every input has to be validated
 
@@ -329,7 +329,7 @@ Be aware that std::variant is a type-safe union and the that any missing overloa
 --------------
 ## expects<span id="expects"></span>
 
-*#include [<sec21/expects.h>](include/sec21/expects.h)*
+*#include [<sec21/expects.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/expects.h)*
 
 A simple one-liner that provides general error handling. If the condition evaluates to false, a centrally defined action is executed with the passed text.
 
@@ -342,7 +342,7 @@ expects([=]{ return value > 23; }, "value has to be greater than 23");
 --------------
 ## bit_pattern<span id="bit_pattern"></span>
 
-*#include [<sec21/bit_pattern.h>](include/sec21/bit_pattern.h)*
+*#include [<sec21/bit_pattern.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/bit_pattern.h)*
 
 Matches the bits via a pattern. The letter **x** represents a placeholder.
 
@@ -353,7 +353,7 @@ static_assert(0b1101010u == bit_pattern("11xxx10"));
 --------------
 ## for_each_indexed<span id="for_each_indexed"></span>
 
-*#include [<sec21/for_each_indexed.h>](include/sec21/for_each_indexed.h)*
+*#include [<sec21/for_each_indexed.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_indexed.h)*
 
 Executes the passed function per element with the associated index. There is another overload where the start index can be specified.
 
@@ -374,7 +374,7 @@ for_each_indexed(
 --------------
 ## split_if<span id="split_if"></span>
 
-*#include [<sec21/split_if.h>](include/sec21/split_if.h)*
+*#include [<sec21/split_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/split_if.h)*
 
 Divides the elements in a range, defined by [first, last), into two destination ranges depending on a predicate. If the predicate is true then the current element is appended to the first destination range, otherwise to the second.
 
