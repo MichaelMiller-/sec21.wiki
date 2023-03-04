@@ -1,5 +1,3 @@
-# API-Reference
-
 - [all_of / any_of](#all_of-any_of)
 - [scope_guard](#scope_guard)
 - [to_array](#to_array)
