@@ -5,7 +5,7 @@ Templates for fundamental properties of types.
 
 ## has_type
 
-*#include [<sec21/type_traits/has_type.h>](include/sec21/type_traits/has_type.h)*
+*#include [<sec21/type_traits/has_type.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/has_type.h)*
 
 Template which checks whether an explicit type is in a type list. There are also specialisations for std::tuple and std::variant.
 
@@ -22,7 +22,7 @@ static_assert(has_type<char, type_list_t>::value == false);
 ----
 ## index_of
 
-*#include [<sec21/type_traits/index_of.h>](include/sec21/type_traits/index_of.h)*
+*#include [<sec21/type_traits/index_of.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/index_of.h)*
 
 Calculates the index of a type in a type list.
 
@@ -37,7 +37,7 @@ static_assert(index_of<double, int, float, char>::value == -1);   // -1 == not f
 ----
 ## instance_of
 
-*#include [<sec21/type_traits/instance_of.h>](include/sec21/type_traits/instance_of.h)*
+*#include [<sec21/type_traits/instance_of.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/instance_of.h)*
 
 Checks whether a type corresponds to an instantiation of a class.
 
@@ -52,7 +52,7 @@ static_assert(is_instance_of_v<std::vector, std::tuple<int, double>> == false);
 ----
 ## is_specialized
 
-*#include [<sec21/type_traits/is_specialized.h>](include/sec21/type_traits/is_specialized.h)*
+*#include [<sec21/type_traits/is_specialized.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/is_specialized.h)*
 
 Checks if a specialisation of a template class is available.
 
@@ -81,7 +81,7 @@ static_assert(is_specialized_v<ns::foo, std::wstring> == false);
 ---
 ## is_std_string
 
-*#include [<sec21/type_traits/is_std_string.h>](include/sec21/type_traits/is_std_string.h)*
+*#include [<sec21/type_traits/is_std_string.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/is_std_string.h)*
 
 Checks whether the type is a std::string.
 
@@ -97,7 +97,7 @@ static_assert(is_std_string<float>::value == false);
 ---
 ## is_tuple
 
-*#include [<sec21/type_traits/is_tuple.h>](include/sec21/type_traits/is_tuple.h)*
+*#include [<sec21/type_traits/is_tuple.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/is_tuple.h)*
 
 Checks whether the type is a std::tuple<Ts...>.
 
@@ -113,7 +113,7 @@ static_assert(is_tuple_v<double> == false);
 ---
 ## member_pointer_traits
 
-*#include [<sec21/type_traits/member_pointer_traits.h>](include/sec21/type_traits/member_pointer_traits.h)*
+*#include [<sec21/type_traits/member_pointer_traits.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/member_pointer_traits.h)*
 
 Decomposes a member pointer into its components.
 
