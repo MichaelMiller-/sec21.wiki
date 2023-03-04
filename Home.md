@@ -2,12 +2,12 @@
 
 ## Resources
 - [Usage](#usage)
-- [API-Reference](https://github.com/MichaelMiller-/sec21/wiki/API-Reference.md)
-   - [Type traits](https://github.com/MichaelMiller-/sec21/wiki/Type_traits.md)
-   - [Reflection](https://github.com/MichaelMiller-/sec21/wiki/Reflection.md)
-      - [SQL database support](https://github.com/MichaelMiller-/sec21/wiki/SQL_database_support.md)
-      - [CSV writer](https://github.com/MichaelMiller-/sec21/wiki/CSV_writer.md)
-   - [Units](https://github.com/MichaelMiller-/sec21/wiki/Units.md)
+- [API-Reference](https://github.com/MichaelMiller-/sec21/wiki/API-Reference)
+   - [Type traits](https://github.com/MichaelMiller-/sec21/wiki/Type_traits)
+   - [Reflection](https://github.com/MichaelMiller-/sec21/wiki/Reflection)
+      - [SQL database support](https://github.com/MichaelMiller-/sec21/wiki/SQL_database_support)
+      - [CSV writer](https://github.com/MichaelMiller-/sec21/wiki/CSV_writer)
+   - [Units](https://github.com/MichaelMiller-/sec21/wiki/Units)
 
 
 # Usage
