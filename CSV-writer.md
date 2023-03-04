@@ -1,5 +1,3 @@
-# sec21
-
 Another generic algorithm that makes use of the reflection library is a [CSV](https://en.wikipedia.org/wiki/Comma-separated_values) writer. Here, the table format is used and written to a stream in a formatted way.
 
 ## Example
