@@ -19,10 +19,10 @@ struct reflection::table<user>
 
    struct columns
    {
-      using name = column<"name", &user::name>;
-      using password = column<"password", &user::password>;
-      using karma = column<"karma", &user::karma>;
-      using cash = column<"cash", &user::cash>;
+      using name = reflection::column<"name", &user::name>;
+      using password = reflection::column<"password", &user::password>;
+      using karma = reflection::column<"karma", &user::karma>;
+      using cash = reflection::column<"cash", &user::cash>;
    };
 
    using metainfo = std::tuple<
