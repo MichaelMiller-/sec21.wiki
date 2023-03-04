@@ -1,5 +1,3 @@
-# sec21
-
 **sec21** is a collection of useful functions and classes and the boilerplate for a lot of my projects.
 
 ## Resources
