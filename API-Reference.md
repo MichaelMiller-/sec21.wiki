@@ -7,6 +7,7 @@
 - [expects](#expects)
 - [bit_pattern](#bit_pattern)
 - [for_each_indexed](#for_each_indexed)
+- [for_each_chunk](#for_each_chunk)
 - [split_if](#split_if)
 
 --------------
@@ -369,6 +370,24 @@ for_each_indexed(
 // i: 1 v: 3  
 // i: 2 v: 2  
 // i: 3 v: 1  
+```
+
+--------------
+## for_each_chunk<span id="for_each_chunk"></span>
+
+*#include [<sec21/for_each_chunk.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_chunk.h)*
+
+Apply a function to every chunk in a range.
+
+```cpp
+auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
+for_each_chunk<2>(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
+
+// output:
+// x: 1 y: 2  
+// x: 3 y: 4  
+// x: 5 y: 6  
+// x: 7 y: 8  
 ```
 
 --------------
