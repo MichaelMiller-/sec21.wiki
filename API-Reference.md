@@ -400,7 +400,7 @@ Apply a function for two consecutive elements in a sequence.
 
 ```cpp
 auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
-for_each_chunk<2>(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
+for_each_adjacent(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
 
 // output:
 // x: 1 y: 2  
