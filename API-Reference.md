@@ -8,6 +8,7 @@
 - [bit_pattern](#bit_pattern)
 - [for_each_indexed](#for_each_indexed)
 - [for_each_chunk](#for_each_chunk)
+- [for_each_adjacent](#for_each_adjacent)
 - [split_if](#split_if)
 
 --------------
