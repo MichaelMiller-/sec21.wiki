@@ -453,7 +453,7 @@ zip(
 
 // result = { { 1, "foo" }, { 2, "bar" }, { 3, "baz" } }
 ```
-or reorder the content from a container and store it a new one.
+Or reorder the content from a container and store it in a new one.
 
 ### Example
 ```c++
