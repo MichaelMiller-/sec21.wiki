@@ -1,7 +1,8 @@
 # sec21::reflection
 
-The idea behind this library is not to change existing data structures, but to achieve reflection functionality via a simple template specialisation. 
+The idea behind this library is not to change existing data structures, but to achieve reflection functionality via a simple template specialization. 
 
+**Note:** Based on this development, another library has been created that makes use of the [Reflection TS](https://en.cppreference.com/w/cpp/experimental/reflect). Feel free to check it out. [Link](https://github.com/MichaelMiller-/out)
 
 ## Example
 ```cpp
