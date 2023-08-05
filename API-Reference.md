@@ -10,6 +10,7 @@
 - [for_each_chunk](#for_each_chunk)
 - [for_each_adjacent](#for_each_adjacent)
 - [split_if](#split_if)
+- [zip](#zip)
 
 --------------
 ## all_of / any_of<span id="all_of-any_of"></span>
@@ -469,5 +470,3 @@ zip([&result](auto v1, auto v2){
 
 // result == { 1, 2, 3, 4, 5, 7, 8 };
 ```
-
-
