@@ -1,15 +1,18 @@
+Alphabetical list
 - [all_of / any_of](#all_of-any_of)
-- [scope_guard](#scope_guard)
-- [to_array](#to_array)
 - [arity](#arity)
-- [strong_type](#strong_type)
-- [validate](#validate)
-- [expects](#expects)
 - [bit_pattern](#bit_pattern)
-- [for_each_indexed](#for_each_indexed)
-- [for_each_chunk](#for_each_chunk)
+- [expects](#expects)
 - [for_each_adjacent](#for_each_adjacent)
+- [for_each_chunk](#for_each_chunk)
+- [for_each_indexed](#for_each_indexed)
+- [scope_guard](#scope_guard)
 - [split_if](#split_if)
+- [strong_type](#strong_type)
+- [to_array](#to_array)
+- [transform](#transform)
+- [transform_if](#transform_if)
+- [validate](#validate)
 - [zip](#zip)
 
 --------------
@@ -48,33 +51,6 @@ static_assert(all_of{10, 50, 99} < 100);
 ```
 
 --------------
-## scope_guard<span id="scope_guard"></span>
-
-*#include [<sec21/scope_guard.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/scope_guard.h)*
-
-General-purpose scope guard intended to call its exit function when a scope is exited. 
-
-This will possible be replaced with https://en.cppreference.com/w/cpp/experimental/lib_extensions_3.  
-
---------------
-## to_array<span id="to_array"></span>
-
-*#include [<sec21/to_array.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/to_array.h)*
-
-Transforms any given std::tuple<Ts...> into a std::array. 
-
-```c++
-auto input = std::make_tuple(1, 2, 3, 4.44f, 5.55, "string");
-auto result = to_array(input, [](auto v) {
-  std::stringstream ss;
-  ss << "v: " << v;
-  return ss.str();
-});
-
-// result is std::array<std::string, 6>{  "v: 1", "v: 2", "v: 3", "v: 4.44", "v: 5.55", "v: string" }; 
-```
-
---------------
 ## arity<span id="arity"></span>
 
 *#include [<sec21/arity.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/arity.h)*
@@ -98,41 +74,138 @@ static_assert(arity(binary_functor{}) == 2);
 const auto l3 = [](auto, auto, auto) {};
 static_assert(arity(l3) == 3);
 ```
+
+
 --------------
-## transform<span id="transform"></span>
+## bit_pattern<span id="bit_pattern"></span>
 
-*#include [<sec21/transform.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform.h)*
+*#include [<sec21/bit_pattern.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/bit_pattern.h)*
 
-Transforms any given std::tuple<Ts...>.
+Matches the bits via a pattern. The letter **x** represents a placeholder.
 
+### Example
 ```c++
-auto input = std::make_tuple(1, 2, 3, 4.44);
-auto result = transform(input, [](auto v) { return v * 2; });
-   
-// result is std::tuple<int, int, int, double>{ 2, 4, 6, 8.88 }; 
+static_assert(0b1101010u == bit_pattern("11xxx10"));
+```
+
+--------------
+## expects<span id="expects"></span>
+
+*#include [<sec21/expects.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/expects.h)*
+
+A simple one-liner that provides general error handling. If the condition evaluates to false, a centrally defined action is executed with the passed text.
+
+```cpp
+// if the condition is false a std::runtime_error is thrown
+expects([=]{ return value > 23; }, "value has to be greater than 23");
+```
+
+--------------
+## for_each_adjacent<span id="for_each_adjacent"></span>
+
+*#include [<sec21/for_each_adjacent.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_adjacent.h)*
+
+Apply a function for two consecutive elements in a sequence.
+
+```cpp
+auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
+for_each_adjacent(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
+
+// output:
+// x: 1 y: 2  
+// x: 2 y: 3  
+// x: 3 y: 4
+// x: 4 y: 5
+// x: 5 y: 6
+// x: 6 y: 7
+// x: 7 y: 8
+```
+
+--------------
+## for_each_chunk<span id="for_each_chunk"></span>
+
+*#include [<sec21/for_each_chunk.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_chunk.h)*
+
+Apply a function to every chunk in a range.
+
+```cpp
+auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
+for_each_chunk<2>(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
+
+// output:
+// x: 1 y: 2  
+// x: 3 y: 4  
+// x: 5 y: 6  
+// x: 7 y: 8  
 ```
 
 
 --------------
-## transform_if<span id="transform_if"></span>
+## for_each_indexed<span id="for_each_indexed"></span>
 
-*#include [<sec21/transform_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform_if.h)*
+*#include [<sec21/for_each_indexed.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_indexed.h)*
 
-Transforms any element in a range, defined by [first, last), into a destination range if the predicate is satisfied. 
+Executes the passed function per element with the associated index. There is another overload where the start index can be specified.
+
+```c++
+auto input = std::vector{ 4, 3, 2, 1 };
+for_each_indexed(
+   begin(input), 
+   end(input), 
+   [](auto index, auto value) { std::cout << "i: " << index << " v: " << value << std::endl; });
+
+// output:
+// i: 0 v: 4  
+// i: 1 v: 3  
+// i: 2 v: 2  
+// i: 3 v: 1  
+```
+
+--------------
+## scope_guard<span id="scope_guard"></span>
+
+*#include [<sec21/scope_guard.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/scope_guard.h)*
+
+General-purpose scope guard intended to call its exit function when a scope is exited. 
+
+This will possible be replaced with https://en.cppreference.com/w/cpp/experimental/lib_extensions_3.  
+
+
+--------------
+## split_if<span id="split_if"></span>
+
+*#include [<sec21/split_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/split_if.h)*
+
+Divides the elements in a range, defined by [first, last], into two destination ranges depending on a predicate. If the predicate is true then the current element is appended to the first destination range, otherwise to the second.
 
 ### Example
 ```c++
 std::vector in{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-std::vector<Data> result{};
+std::vector<int> result1{};
+std::vector<int> result2{};
 
-transform_if(
-  std::begin(in),
-  std::end(in),
-  std::back_inserter(result),
-  [](auto i) { return i < 5; },
-  [](auto i) { return Data{i}; });
+split_if(begin(in), end(in), back_inserter(result1), back_inserter(result2), [](auto i) { return i < 5; });
 
-// result == { Data{1}, Data{2}, Data{3}, Data{4} }; 
+// result1  == { 1, 2, 3, 4 }; 
+// result2  == { 5, 6, 7, 8, 9, 10 }; 
+```
+
+--------------
+## to_array<span id="to_array"></span>
+
+*#include [<sec21/to_array.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/to_array.h)*
+
+Transforms any given std::tuple<Ts...> into a std::array. 
+
+```c++
+auto input = std::make_tuple(1, 2, 3, 4.44f, 5.55, "string");
+auto result = to_array(input, [](auto v) {
+  std::stringstream ss;
+  ss << "v: " << v;
+  return ss.str();
+});
+
+// result is std::array<std::string, 6>{  "v: 1", "v: 2", "v: 3", "v: 4.44", "v: 5.55", "v: string" }; 
 ```
 
 --------------
@@ -207,6 +280,43 @@ using alhpabet_t = strong_type<
 alhpabet_t obj{ "Z" };
 ++obj;
 REQUIRE(obj == "A1");
+```
+
+--------------
+## transform<span id="transform"></span>
+
+*#include [<sec21/transform.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform.h)*
+
+Transforms any given std::tuple<Ts...>.
+
+```c++
+auto input = std::make_tuple(1, 2, 3, 4.44);
+auto result = transform(input, [](auto v) { return v * 2; });
+   
+// result is std::tuple<int, int, int, double>{ 2, 4, 6, 8.88 }; 
+```
+
+
+--------------
+## transform_if<span id="transform_if"></span>
+
+*#include [<sec21/transform_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/transform_if.h)*
+
+Transforms any element in a range, defined by [first, last), into a destination range if the predicate is satisfied. 
+
+### Example
+```c++
+std::vector in{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+std::vector<Data> result{};
+
+transform_if(
+  std::begin(in),
+  std::end(in),
+  std::back_inserter(result),
+  [](auto i) { return i < 5; },
+  [](auto i) { return Data{i}; });
+
+// result == { Data{1}, Data{2}, Data{3}, Data{4} }; 
 ```
 
 --------------
@@ -328,109 +438,6 @@ std::visit(overloaded{
 
 Be aware that std::variant is a type-safe union and the that any missing overload results into a compile time error. Therefore it is very hard to get things wrong.
 
-
---------------
-## expects<span id="expects"></span>
-
-*#include [<sec21/expects.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/expects.h)*
-
-A simple one-liner that provides general error handling. If the condition evaluates to false, a centrally defined action is executed with the passed text.
-
-```cpp
-// if the condition is false a std::runtime_error is thrown
-expects([=]{ return value > 23; }, "value has to be greater than 23");
-```
-
-
---------------
-## bit_pattern<span id="bit_pattern"></span>
-
-*#include [<sec21/bit_pattern.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/bit_pattern.h)*
-
-Matches the bits via a pattern. The letter **x** represents a placeholder.
-
-### Example
-```c++
-static_assert(0b1101010u == bit_pattern("11xxx10"));
-```
---------------
-## for_each_indexed<span id="for_each_indexed"></span>
-
-*#include [<sec21/for_each_indexed.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_indexed.h)*
-
-Executes the passed function per element with the associated index. There is another overload where the start index can be specified.
-
-```c++
-auto input = std::vector{ 4, 3, 2, 1 };
-for_each_indexed(
-   begin(input), 
-   end(input), 
-   [](auto index, auto value) { std::cout << "i: " << index << " v: " << value << std::endl; });
-
-// output:
-// i: 0 v: 4  
-// i: 1 v: 3  
-// i: 2 v: 2  
-// i: 3 v: 1  
-```
-
---------------
-## for_each_chunk<span id="for_each_chunk"></span>
-
-*#include [<sec21/for_each_chunk.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_chunk.h)*
-
-Apply a function to every chunk in a range.
-
-```cpp
-auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
-for_each_chunk<2>(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
-
-// output:
-// x: 1 y: 2  
-// x: 3 y: 4  
-// x: 5 y: 6  
-// x: 7 y: 8  
-```
-
---------------
-## for_each_adjacent<span id="for_each_adjacent"></span>
-
-*#include [<sec21/for_each_adjacent.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/for_each_adjacent.h)*
-
-Apply a function for two consecutive elements in a sequence.
-
-```cpp
-auto input = std::vector{ 1, 2, 3, 4, 5, 6, 7, 8 };
-for_each_adjacent(input, [](auto x, auto y){ std::cout << "x: " << x << " y: " << y << std::endl; });
-
-// output:
-// x: 1 y: 2  
-// x: 2 y: 3  
-// x: 3 y: 4
-// x: 4 y: 5
-// x: 5 y: 6
-// x: 6 y: 7
-// x: 7 y: 8
-```
-
---------------
-## split_if<span id="split_if"></span>
-
-*#include [<sec21/split_if.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/split_if.h)*
-
-Divides the elements in a range, defined by [first, last], into two destination ranges depending on a predicate. If the predicate is true then the current element is appended to the first destination range, otherwise to the second.
-
-### Example
-```c++
-std::vector in{1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-std::vector<int> result1{};
-std::vector<int> result2{};
-
-split_if(begin(in), end(in), back_inserter(result1), back_inserter(result2), [](auto i) { return i < 5; });
-
-// result1  == { 1, 2, 3, 4 }; 
-// result2  == { 5, 6, 7, 8, 9, 10 }; 
-```
 
 --------------
 ## zip<span id="zip"></span>
