@@ -6,6 +6,7 @@ Alphabetical list
 - [blob](#blob)
 - [concat](#concat)
 - [expects](#expects)
+- [fixed_string](#fixed_string)
 - [for_each_adjacent](#for_each_adjacent)
 - [for_each_chunk](#for_each_chunk)
 - [for_each_indexed](#for_each_indexed)
@@ -145,6 +146,21 @@ A simple one-liner that provides general error handling. If the condition evalua
 ```cpp
 // if the condition is false a std::runtime_error is thrown
 expects([=]{ return value > 23; }, "value has to be greater than 23");
+```
+
+--------------
+## fixed_string<span id="fixed_string"></span>
+
+*#include [<sec21/fixed_string.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/fixed_string.h)*
+
+Compile-time string. Pretty useful as template parameter. 
+
+### Example
+```cpp
+template <fixed_string Name, typename T>
+struct anything { };
+
+using foo_t = anything<"foo", int>;
 ```
 
 --------------
