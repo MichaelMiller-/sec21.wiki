@@ -1,6 +1,7 @@
 Alphabetical list
 - [all_of / any_of](#all_of-any_of)
 - [arity](#arity)
+- [array_qvm_vec_traits](#array_qvm_vec_traits)
 - [bit_pattern](#bit_pattern)
 - [expects](#expects)
 - [for_each_adjacent](#for_each_adjacent)
@@ -74,7 +75,10 @@ static_assert(arity(binary_functor{}) == 2);
 const auto l3 = [](auto, auto, auto) {};
 static_assert(arity(l3) == 3);
 ```
+--------------
+## array_qvm_vec_traits<span id="array_qvm_vec_traits"></span>
 
+In this header is a [vec_traits](https://www.boost.org/doc/libs/1_84_0/libs/qvm/doc/html/index.html#vec_traits) specialization that allows [Boost QVM](https://www.boost.org/doc/libs/1_84_0/libs/qvm/doc/html/index.html) functions to operate directly on arrays of type std::array.
 
 --------------
 ## bit_pattern<span id="bit_pattern"></span>
