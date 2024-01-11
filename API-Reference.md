@@ -10,7 +10,7 @@ Alphabetical list
 - [for_each_adjacent](#for_each_adjacent)
 - [for_each_chunk](#for_each_chunk)
 - [for_each_indexed](#for_each_indexed)
-- [json_serializer_*](#json_serializer)
+- [json_serializer](#json_serializer)
 - [scope_guard](#scope_guard)
 - [split_if](#split_if)
 - [strong_type](#strong_type)
@@ -226,7 +226,7 @@ for_each_indexed(
 ```
 
 --------------
-## several JSON serializer <span id="json_serializer"></span>
+## several JSON serializer<span id="json_serializer"></span>
 
 *#include [<sec21/json_serializer_array.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_array.h)*  
 *#include [<sec21/json_serializer_optional.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_optional.h)*  
