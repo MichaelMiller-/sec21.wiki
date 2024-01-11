@@ -3,20 +3,20 @@
 Templates for fundamental properties of types.
 
 
-## has_type
+## contains
 
-*#include [<sec21/type_traits/has_type.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/has_type.h)*
+*#include [<sec21/type_traits/contains.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/type_traits/contains.h)*
 
-Template which checks whether an explicit type is in a type list. There are also specialisations for std::tuple and std::variant.
+Template which checks whether an explicit type is in a type list. 
 
 ### Example
 ```c++
 using type_list_t = std::tuple<int, float, double>;
 
-static_assert(has_type<int, type_list_t>::value == true);
-static_assert(has_type<float, type_list_t>::value == true);
-static_assert(has_type<double, type_list_t>::value == true);
-static_assert(has_type<char, type_list_t>::value == false);
+static_assert(contains<int, type_list_t>::value == true);
+static_assert(contains<float, type_list_t>::value == true);
+static_assert(contains<double, type_list_t>::value == true);
+static_assert(contains<char, type_list_t>::value == false);
 ```
 
 ----
