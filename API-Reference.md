@@ -11,6 +11,7 @@ Alphabetical list
 - [for_each_chunk](#for_each_chunk)
 - [for_each_indexed](#for_each_indexed)
 - [json_serializer](#json_serializer)
+- [overloaded](#overloaded)
 - [scope_guard](#scope_guard)
 - [split_if](#split_if)
 - [strong_type](#strong_type)
@@ -237,6 +238,13 @@ Several [template specialization](https://github.com/nlohmann/json#how-do-i-conv
 
 
 
+
+--------------
+## overloaded<span id="overloaded"></span>
+
+*#include [<sec21/overloaded.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/overloaded.h)*
+
+Famous std::visit helper: [https://en.cppreference.com/w/cpp/utility/variant/visit](https://en.cppreference.com/w/cpp/utility/variant/visit).
 
 
 --------------
