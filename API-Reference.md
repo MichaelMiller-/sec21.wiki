@@ -4,6 +4,7 @@ Alphabetical list
 - [array_qvm_vec_traits](#array_qvm_vec_traits)
 - [bit_pattern](#bit_pattern)
 - [blob](#blob)
+- [concat](#concat)
 - [expects](#expects)
 - [for_each_adjacent](#for_each_adjacent)
 - [for_each_chunk](#for_each_chunk)
@@ -120,6 +121,18 @@ auto mem = blob{obj};
 foo result = mem;
 // or simply retrieve the first integer
 int i = mem;  // i == 17
+```
+
+--------------
+## concat<span id="concat"></span>
+
+*#include [<sec21/concat.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/concat.h)*
+
+Joins string-convertible objects into one string. There are overloads for std::tuple and variadic template parameters. It is also possible to specify the delimiter between the objects.
+
+```cpp
+auto input = std::make_tuple("foo", "bar", "baz");
+auto result = concat(input, "+++");  // == "foo+++bar+++baz");
 ```
 
 --------------
