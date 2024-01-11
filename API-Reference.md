@@ -10,6 +10,7 @@ Alphabetical list
 - [for_each_adjacent](#for_each_adjacent)
 - [for_each_chunk](#for_each_chunk)
 - [for_each_indexed](#for_each_indexed)
+- [json_serializer_*](#json_serializer)
 - [scope_guard](#scope_guard)
 - [split_if](#split_if)
 - [strong_type](#strong_type)
@@ -223,6 +224,20 @@ for_each_indexed(
 // i: 2 v: 2  
 // i: 3 v: 1  
 ```
+
+--------------
+## several JSON serializer <span id="json_serializer"></span>
+
+*#include [<sec21/json_serializer_array.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_array.h)*  
+*#include [<sec21/json_serializer_optional.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_optional.h)*  
+*#include [<sec21/json_serializer_uuid.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_uuid.h)*  
+*#include [<sec21/json_serializer_variant.h>](https://github.com/MichaelMiller-/sec21/blob/master/include/sec21/json_serializer_variant.h)*  
+
+Several [template specialization](https://github.com/nlohmann/json#how-do-i-convert-third-party-types) for [nlohmann/json](https://github.com/nlohmann/json). 
+
+
+
+
 
 --------------
 ## scope_guard<span id="scope_guard"></span>
