@@ -11,4 +11,3 @@ Templates for fundamental properties of types.
 | [is_std_string](https://github.com/MichaelMiller-/sec21/wiki/type_traits.is_std_string)  | Checks whether the type is a std::string |
 | [is_tuple](https://github.com/MichaelMiller-/sec21/wiki/type_traits.is_tuple)  | Checks whether the type is a std::tuple<Ts...> |
 | [member_pointer_traits](https://github.com/MichaelMiller-/sec21/wiki/type_traits.member_pointer_traits)  | Decomposes a pointer to a member into it's components |
-
