@@ -12,7 +12,7 @@ struct user
 };
 
 template <>
-struct reflection::table<user>
+struct sec21::reflection::table<user>
 {
    static constexpr auto name = "user";
 
@@ -60,13 +60,13 @@ In the database library there are various functions to generate SQL statements.
 
 ```cpp
 {
-  auto sql_statement = database::create_table<user>();
+  auto sql_statement = sec21::database::create_table<user>();
 
   // sql_statement = "CREATE TABLE user(name TEXT PRIMARY KEY NOT NULL,password TEXT NOT NULL,karma INT,cash REAL);"
 }
 {
   user obj{.name = "John Doe", .password = "hidden", .karma = 42, .cash = 3.14};
-  auto sql_statement = database::insert_into(obj);
+  auto sql_statement = sec21::database::insert_into(obj);
 
   // sql_statement == "INSERT INTO user (name,password,karma,cash) VALUES ('John Doe','hidden',42,3.14);"
 }

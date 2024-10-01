@@ -2,6 +2,14 @@
 
 Templates for fundamental properties of types.
 
+|---|---|
+| contains | |
+
+
+
+- [contains](https://github.com/MichaelMiller-/sec21/wiki/type_traits.contains) Checks whether an explicit type is in a type list. 
+- [index_of] Calculates the index of a type in a type list.
+
 
 ## contains
 

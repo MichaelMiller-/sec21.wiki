@@ -6,7 +6,7 @@ The idea behind this library is not to change existing data structures, but to a
 
 ## Example
 ```cpp
-// examples classes / existing code
+// example class / existing code
 struct user
 {
    std::string name{};
@@ -28,16 +28,16 @@ The existing classes can be made known to the system via template specialization
 // specialize 'sec21::reflection::table' template for those classes
 //
 template <>
-struct reflection::table<user>
+struct sec21::reflection::table<user>
 {
    static constexpr auto name = "user";
 
    struct columns
    {
-      using name = reflection::column<"name", &user::name, primary_key, not_null>;
-      using password = reflection::column<"password", &user::password, not_null>;
-      using karma = reflection::column<"karma", &user::karma>;
-      using cash = reflection::column<"cash", &user::cash>;
+      using name = column<"name", &user::name, primary_key, not_null>;
+      using password = column<"password", &user::password, not_null>;
+      using karma = column<"karma", &user::karma>;
+      using cash = column<"cash", &user::cash>;
    };
 
    using metainfo = std::tuple<
@@ -49,14 +49,14 @@ struct reflection::table<user>
 
 // 
 template <>
-struct reflection::table<rectangle>
+struct sec21::reflection::table<rectangle>
 {
    static constexpr auto name = "rectangle";
 
    struct columns
    {
-      using width = reflection::column<"width", &rectangle::width>;
-      using height = reflection::column<"height", &rectangle::height>;
+      using width = column<"width", &rectangle::width>;
+      using height = column<"height", &rectangle::height>;
    };
 
    using metainfo = std::tuple<columns::width, columns::height>;
@@ -71,6 +71,7 @@ Once the classes have been made known to the [reflection](https://en.wikipedia.o
 template <typename T>
 void print_first_column(std::vector<T> const& values)
 {
+    using namespace sec21;
     using reflection_t = typename reflection::table<T>::metainfo;
     for (auto const& value : values)
     {
