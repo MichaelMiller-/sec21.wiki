@@ -16,6 +16,7 @@
    - [for_each_indexed](https://github.com/MichaelMiller-/sec21/wiki/for_each_indexed)
    - [json_serializer](https://github.com/MichaelMiller-/sec21/wiki/json_serializer)
    - [limited_quantity](https://github.com/MichaelMiller-/sec21/wiki/limited_quantity)
+   - [memory](https://github.com/MichaelMiller-/sec21/wiki/memory)
    - [overloaded](https://github.com/MichaelMiller-/sec21/wiki/overloaded)
    - [scope_guard](https://github.com/MichaelMiller-/sec21/wiki/scope_guard)
    - [split_if](https://github.com/MichaelMiller-/sec21/wiki/split_if)
