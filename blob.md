@@ -22,5 +22,10 @@ auto mem = blob{obj};
 foo result = mem;
 // or simply retrieve the first integer
 int i = mem;  // i == 17
+
+// It is also possible to convert the memory blob into a std::string
+std::string str = to_string(mem);
+// and read from a std::string
+blob mem1{blob::parse, str};
 ```
 
